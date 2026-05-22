@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Login – Leave Management System</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        * { margin:0; padding:0; box-sizing:border-box; }
+        body { font-family:'Plus Jakarta Sans',sans-serif; min-height:100vh; display:flex; overflow:hidden; }
+
+        /* Left panel */
+        .left-panel {
+            flex:0 0 48%;
+            background:linear-gradient(145deg, #1e1b4b 0%, #312e81 50%, #4338ca 100%);
+            display:flex; align-items:center; justify-content:center;
+            padding:60px 50px; position:relative; overflow:hidden;
+        }
+        .left-panel::before {
+            content:'';position:absolute;inset:0;
+            background:url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.04'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+        }
+        .blob1 { position:absolute; width:400px; height:400px; background:rgba(167,139,250,0.15); border-radius:50%; top:-100px; right:-100px; filter:blur(60px); }
+        .blob2 { position:absolute; width:300px; height:300px; background:rgba(99,102,241,0.2); border-radius:50%; bottom:-80px; left:-80px; filter:blur(50px); }
+        .left-content { position:relative; z-index:1; color:white; }
+        .admin-badge {
+            display:inline-flex; align-items:center; gap:8px;
+            background:rgba(255,255,255,0.1); border:1px solid rgba(255,255,255,0.15);
+            border-radius:50px; padding:8px 18px; margin-bottom:32px;
+            font-size:0.78rem; font-weight:600; letter-spacing:0.08em; color:#c7d2fe;
+        }
+        .left-content h2 { font-size:2.8rem; font-weight:800; line-height:1.15; margin-bottom:20px; color:white; }
+        .left-content h2 span { color:#a5b4fc; }
+        .left-content p { color:rgba(255,255,255,0.55); font-size:1rem; line-height:1.7; margin-bottom:40px; }
+        .feature-list { list-style:none; }
+        .feature-list li {
+            display:flex; align-items:center; gap:12px;
+            color:rgba(255,255,255,0.7); margin-bottom:14px; font-size:0.9rem;
+        }
+        .feature-list li .fi {
+            width:32px; height:32px; background:rgba(165,180,252,0.15); border-radius:10px;
+            display:flex; align-items:center; justify-content:center; color:#a5b4fc; font-size:15px; flex-shrink:0;
+        }
+
+        /* Right panel */
+        .right-panel {
+            flex:1; background:#f8faff;
+            display:flex; align-items:center; justify-content:center; padding:60px 50px;
+        }
+        .login-box { width:100%; max-width:420px; animation:slideIn 0.6s ease forwards; }
+        @keyframes slideIn { from{opacity:0;transform:translateX(30px);} to{opacity:1;transform:translateX(0);} }
+        .back-link { display:inline-flex; align-items:center; gap:6px; color:#6b7280; font-size:0.85rem; text-decoration:none; margin-bottom:36px; transition:color 0.2s; }
+        .back-link:hover { color:#4338ca; }
+        .login-logo { width:56px; height:56px; background:linear-gradient(135deg,#4338ca,#818cf8); border-radius:16px; display:flex; align-items:center; justify-content:center; font-size:26px; color:white; margin-bottom:24px; box-shadow:0 8px 20px rgba(67,56,202,0.3); }
+        .login-box h1 { font-size:1.7rem; font-weight:800; color:#1e1b4b; margin-bottom:6px; }
+        .login-box .tagline { color:#9ca3af; font-size:0.88rem; margin-bottom:36px; }
+        .form-label { font-size:0.82rem; font-weight:600; color:#374151; margin-bottom:6px; }
+        .input-wrap { position:relative; }
+        .input-wrap .bi { position:absolute; left:14px; top:50%; transform:translateY(-50%); color:#9ca3af; font-size:16px; }
+        .form-control {
+            height:50px; border-radius:14px; border:1.5px solid #e5e7eb;
+            padding-left:42px; font-size:0.9rem; color:#1f2937;
+            background:white; transition:all 0.2s;
+            font-family:'Plus Jakarta Sans',sans-serif;
+        }
+        .form-control:focus { border-color:#4338ca; box-shadow:0 0 0 4px rgba(67,56,202,0.1); outline:none; }
+        .toggle-pw { position:absolute; right:14px; top:50%; transform:translateY(-50%); background:none; border:none; color:#9ca3af; cursor:pointer; font-size:16px; }
+        .toggle-pw:hover { color:#4338ca; }
+        .remember-row { display:flex; align-items:center; justify-content:space-between; margin:20px 0; }
+        .form-check-label { font-size:0.85rem; color:#6b7280; cursor:pointer; }
+        .form-check-input:checked { background-color:#4338ca; border-color:#4338ca; }
+        .forgot { font-size:0.85rem; color:#4338ca; text-decoration:none; font-weight:600; }
+        .forgot:hover { text-decoration:underline; }
+        .btn-login {
+            width:100%; height:52px; background:linear-gradient(135deg,#4338ca,#6366f1);
+            border:none; border-radius:14px; color:white; font-size:1rem; font-weight:700;
+            cursor:pointer; transition:all 0.3s; display:flex; align-items:center; justify-content:center; gap:8px;
+            font-family:'Plus Jakarta Sans',sans-serif;
+            box-shadow:0 6px 20px rgba(67,56,202,0.35);
+        }
+        .btn-login:hover { transform:translateY(-2px); box-shadow:0 10px 28px rgba(67,56,202,0.45); }
+        .btn-login:active { transform:translateY(0); }
+        .alert { border-radius:12px; border:none; font-size:0.85rem; padding:12px 16px; }
+        .alert-danger { background:#fef2f2; color:#991b1b; }
+        .divider-text { text-align:center; position:relative; margin:28px 0; }
+        .divider-text::before { content:''; position:absolute; top:50%; left:0; right:0; height:1px; background:#e5e7eb; }
+        .divider-text span { position:relative; background:#f8faff; padding:0 12px; font-size:0.78rem; color:#9ca3af; }
+        .hint-box { background:rgba(67,56,202,0.06); border:1px solid rgba(67,56,202,0.12); border-radius:12px; padding:14px 16px; }
+        .hint-box p { font-size:0.8rem; color:#4338ca; margin:0; }
+        .hint-box p strong { font-weight:700; }
+
+        @media(max-width:768px) {
+            body { flex-direction:column; }
+            .left-panel { flex:none; padding:40px 30px; min-height:220px; }
+            .left-content h2 { font-size:1.8rem; }
+            .feature-list { display:none; }
+            .right-panel { padding:40px 24px; }
+        }
+    </style>
+</head>
+<body>
+    <!-- Left panel -->
+    <div class="left-panel">
+        <div class="blob1"></div>
+        <div class="blob2"></div>
+        <div class="left-content">
+            <div class="admin-badge">
+                <i class="bi bi-shield-check"></i>
+                Administrator Access
+            </div>
+            <h2>Manage your<br>team's leaves <span>effortlessly.</span></h2>
+            <p>A centralized admin hub to review, approve, and track all employee leave requests in real time.</p>
+            <ul class="feature-list">
+                <li><div class="fi"><i class="bi bi-people-fill"></i></div> Manage employee records</li>
+                <li><div class="fi"><i class="bi bi-check2-circle"></i></div> Approve or reject leave requests</li>
+                <li><div class="fi"><i class="bi bi-bar-chart-fill"></i></div> View department statistics</li>
+                <li><div class="fi"><i class="bi bi-bell-fill"></i></div> Real-time leave tracking</li>
+            </ul>
+        </div>
+    </div>
+
+    <!-- Right panel -->
+    <div class="right-panel">
+        <div class="login-box">
+            <a href="/" class="back-link"><i class="bi bi-arrow-left"></i> Back to home</a>
+
+            <div class="login-logo"><i class="bi bi-shield-lock-fill"></i></div>
+            <h1>Admin Sign In</h1>
+            <p class="tagline">Enter your credentials to access the admin dashboard</p>
+
+            {% with messages = get_flashed_messages(with_categories=true) %}
+              {% if messages %}
+                {% for cat, msg in messages %}
+                  <div class="alert alert-{{ 'danger' if cat == 'danger' else 'success' }} mb-3">{{ msg }}</div>
+                {% endfor %}
+              {% endif %}
+            {% endwith %}
+
+            <form method="POST" action="/admin/login">
+                <div class="mb-4">
+                    <label class="form-label">Username</label>
+                    <div class="input-wrap">
+                        <i class="bi bi-person-fill"></i>
+                        <input type="text" name="username" class="form-control" placeholder="Enter admin username" required autocomplete="off">
+                    </div>
+                </div>
+                <div class="mb-2">
+                    <label class="form-label">Password</label>
+                    <div class="input-wrap">
+                        <i class="bi bi-lock-fill"></i>
+                        <input type="password" name="password" class="form-control" id="adminPw" placeholder="Enter your password" required>
+                        <button type="button" class="toggle-pw" onclick="togglePw()"><i class="bi bi-eye" id="eyeIcon"></i></button>
+                    </div>
+                </div>
+                <div class="remember-row">
+                    <div class="form-check">
+                        <input class="form-check-input" type="checkbox" id="remember">
+                        <label class="form-check-label" for="remember">Remember me</label>
+                    </div>
+                    <a href="#" class="forgot">Forgot password?</a>
+                </div>
+                <button type="submit" class="btn-login">
+                    <i class="bi bi-box-arrow-in-right"></i> Sign In as Admin
+                </button>
+            </form>
+
+            <div class="divider-text"><span>Demo credentials</span></div>
+            <div class="hint-box">
+                <p><strong>Username:</strong> admin &nbsp;|&nbsp; <strong>Password:</strong> admin123</p>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function togglePw() {
+            const pw = document.getElementById('adminPw');
+            const icon = document.getElementById('eyeIcon');
+            if (pw.type === 'password') {
+                pw.type = 'text';
+                icon.className = 'bi bi-eye-slash';
+            } else {
+                pw.type = 'password';
+                icon.className = 'bi bi-eye';
+            }
+        }
+    </script>
+</body>
+</html>
